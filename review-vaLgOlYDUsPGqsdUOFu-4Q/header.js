@@ -22,21 +22,24 @@ for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
 }
 window.addEventListener('blur', clearTouchPress);
 
-const headerPhone = document.querySelector('.head-phone');
-headerPhone?.addEventListener('click', async () => {
+async function copyPhoneNumber(event) {
+  const phoneButton = event.currentTarget;
   if (navigator.clipboard) {
     try {
-      await navigator.clipboard.writeText(headerPhone.textContent.trim());
+      await navigator.clipboard.writeText(phoneButton.textContent.trim());
       return;
     } catch {
       // Leave the number selected for manual copying if clipboard access is blocked.
     }
   }
   const range = document.createRange();
-  range.selectNodeContents(headerPhone);
+  range.selectNodeContents(phoneButton);
   const selection = window.getSelection();
   selection.removeAllRanges();
   selection.addRange(range);
+}
+document.querySelectorAll('.head-phone, .contact-phone').forEach(button => {
+  button.addEventListener('click', copyPhoneNumber);
 });
 
 function focusSectionHeading() {

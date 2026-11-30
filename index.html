@@ -19,8 +19,8 @@
   </script>
   <link rel="stylesheet" href="review-vaLgOlYDUsPGqsdUOFu-4Q/layout.css?v=74c7b8db9c">
   <link rel="stylesheet" href="review-vaLgOlYDUsPGqsdUOFu-4Q/middle.css?v=99d9d290ce">
-  <link rel="stylesheet" href="review-vaLgOlYDUsPGqsdUOFu-4Q/bottom.css?v=fa049e4d65">
-  <script defer src="review-vaLgOlYDUsPGqsdUOFu-4Q/header.js?v=384a7c7dac"></script>
+  <link rel="stylesheet" href="review-vaLgOlYDUsPGqsdUOFu-4Q/bottom.css?v=40db5b4d3c">
+  <script defer src="review-vaLgOlYDUsPGqsdUOFu-4Q/header.js?v=3a44268b79"></script>
   <script defer src="review-vaLgOlYDUsPGqsdUOFu-4Q/landing.js?v=39e7d15176"></script>
 </head>
 <body id="top">
@@ -314,31 +314,46 @@
       <span class="guide-label">Контакты</span>
       <h2 id="guide-contacts-title">Часы работы и консультации</h2>
     </header>
-    <form id="feedback" class="guide-card feedback-form" method="post" aria-labelledby="feedback-title" aria-describedby="feedback-required" tabindex="-1">
-      <h3 id="feedback-title">Оставить заявку</h3>
-      <div>
-        <label for="feedback-name">ФИО <span aria-hidden="true">*</span></label>
-        <input id="feedback-name" name="full_name" autocomplete="name" maxlength="120" placeholder="Иванов Иван Иванович" required>
-      </div>
-      <div>
-        <label for="feedback-phone">Телефон <span aria-hidden="true">*</span></label>
-        <input id="feedback-phone" name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+7 (___) ___-__-__" aria-describedby="feedback-required">
-      </div>
-      <div>
-        <label for="feedback-region">Регион</label>
-        <input id="feedback-region" name="region" autocomplete="address-level1" maxlength="100" placeholder="Москва">
-      </div>
-      <div>
-        <label for="feedback-messenger">Мессенджер <span aria-hidden="true">*</span></label>
-        <input id="feedback-messenger" name="messenger" maxlength="150" placeholder="@ivanov" aria-describedby="feedback-required">
-      </div>
-      <div>
-        <button class="guide-btn" type="submit" disabled>Получить консультацию</button>
-        <small id="feedback-required">* Обязательные поля. Телефон или мессенджер — на выбор.</small>
-        <p class="feedback-status" role="status" aria-live="polite"></p>
-        <noscript><p>Отправка заявок пока не подключена.</p></noscript>
-      </div>
-    </form>
+    <div class="contact-grid">
+      <form id="feedback" class="guide-card feedback-form" method="post" aria-labelledby="feedback-title" aria-describedby="feedback-required" tabindex="-1">
+        <h3 id="feedback-title">Оставить заявку</h3>
+        <div>
+          <label for="feedback-name">ФИО <span aria-hidden="true">*</span></label>
+          <input id="feedback-name" name="full_name" autocomplete="name" maxlength="120" placeholder="Иванов Иван Иванович" required>
+        </div>
+        <div>
+          <label for="feedback-phone">Телефон <span aria-hidden="true">*</span></label>
+          <input id="feedback-phone" name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+7 (___) ___-__-__" aria-describedby="feedback-required">
+        </div>
+        <div>
+          <label for="feedback-region">Регион</label>
+          <input id="feedback-region" name="region" autocomplete="address-level1" maxlength="100" placeholder="Москва">
+        </div>
+        <div>
+          <label for="feedback-messenger">Мессенджер <span aria-hidden="true">*</span></label>
+          <input id="feedback-messenger" name="messenger" maxlength="150" placeholder="@ivanov" aria-describedby="feedback-required">
+        </div>
+        <div>
+          <button class="guide-btn" type="submit" disabled>Получить консультацию</button>
+          <small id="feedback-required">* Обязательные поля. Телефон или мессенджер — на выбор.</small>
+          <p class="feedback-status" role="status" aria-live="polite"></p>
+          <noscript><p>Отправка заявок пока не подключена.</p></noscript>
+        </div>
+      </form>
+      <article class="guide-card contact-card" aria-labelledby="contact-card-title">
+        <h3 id="contact-card-title">Контакты</h3>
+        <div class="channel-icons">
+          <button class="small-glass contact-phone" type="button" aria-label="Скопировать номер +7 (495) 000-00-00">+7 (495) 000-00-00</button>
+          <div class="contact-apps">
+            <a class="small-glass" href="https://web.telegram.org/" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg class="ico" aria-hidden="true"><use href="#i-telegram"/></svg></a>
+            <a class="small-glass" href="https://web.max.ru/" target="_blank" rel="noopener noreferrer" aria-label="MAX"><svg class="ico" aria-hidden="true"><use href="#i-max"/></svg></a>
+            <a class="small-glass" href="mailto:" aria-label="Электронная почта"><svg class="ico" aria-hidden="true"><use href="#i-envelope"/></svg></a>
+          </div>
+        </div>
+        <p>Часы работы <strong>09:00–22:00</strong> без выходных</p>
+        <p>Если не смогли ответить сразу — обязательно вам перезвоним.</p>
+      </article>
+    </div>
   </div>
 </section>
 
