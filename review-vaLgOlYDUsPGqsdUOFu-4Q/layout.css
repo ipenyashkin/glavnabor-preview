@@ -109,6 +109,11 @@ a { color: inherit; text-decoration: none; }
 .film-toggle .ico { width: 16px; height: 16px; }
 .film-toggle[data-paused="true"] { width: auto; border-radius: 999px; padding-inline: 13px; font-size: 12px; }
 
+.menu-sheet, .drawer-icons, .menu-sheet::backdrop {
+  transition-duration: 760ms;
+  transition-timing-function: cubic-bezier(.37, 0, .23, 1);
+}
+.menu-sheet, .drawer-icons { transition-property: transform; }
 .menu-sheet {
   position: fixed; inset: 0 0 auto; margin: 0; width: 100%; max-width: none;
   max-height: calc(100dvh - 24px); overflow: auto; overscroll-behavior: contain;
@@ -116,19 +121,17 @@ a { color: inherit; text-decoration: none; }
   color: var(--ink); background: var(--surface); border: 0; border-radius: 0 0 24px 24px;
   box-shadow: 0 12px 40px #17201633;
   transform: translateY(-100%);
-  transition: transform 560ms cubic-bezier(.45,0,.25,1);
 }
 .menu-sheet.is-visible { transform: translateY(0); }
 .menu-sheet::backdrop {
   background: #171f1799; opacity: 0;
-  transition: opacity 500ms ease-in-out;
+  transition-property: opacity;
 }
 .menu-sheet.is-visible::backdrop { opacity: 1; }
 .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .sheet-head h2 { margin: 0; font-size: 27px; letter-spacing: -.04em; line-height: 1.15; }
-.close-dialog { appearance: none; flex: none; width: 44px; height: 44px; color: var(--ink); background: transparent; }
+.close-dialog { appearance: none; flex: none; width: 44px; height: 44px; color: #000; background: transparent; }
 .close-dialog .ico { width: 24px; height: 24px; }
-.close-dialog:is(:active, :focus-visible) { color: #704323; }
 .close-dialog:is(:active, :focus-visible) .ico { stroke-width: 3; }
 .menu-sheet nav { display: grid; margin-top: 16px; }
 .menu-sheet nav a { border-top: 1px solid var(--line); padding-block: 12px; font-weight: 650; }
@@ -142,7 +145,6 @@ a { color: inherit; text-decoration: none; }
   justify-items: center;
   gap: 8px;
   padding-block: 6px;
-  transition: transform 760ms cubic-bezier(.37, 0, .23, 1);
 }
 .contact-drawer[inert] .drawer-icons { transform: translateY(100%); }
 .drawer-icons .small-glass { width: min(46px, 13dvh); height: min(46px, 13dvh); pointer-events: auto; }
@@ -173,7 +175,6 @@ a { color: inherit; text-decoration: none; }
     color: HighlightText;
     background: Highlight;
   }
-  .close-dialog:is(:active, :focus-visible) { forced-color-adjust: none; color: Highlight; }
 }
 
 @media (max-width: 1240px) and (min-width: 771px) {
