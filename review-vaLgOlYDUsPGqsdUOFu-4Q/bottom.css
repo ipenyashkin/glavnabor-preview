@@ -182,7 +182,8 @@
 }
 @media (max-width: 769px) {
   .guide-section { --guide-gutter: 24px; }
-  .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); reading-flow: grid-rows; }
+  .contact-card { order: -1; }
   .guide-head { margin-bottom: 32px; }
   .guide-head h2 { font-size: clamp(38px, 12vw, 54px); }
   .guide-head p, .guide-subhead p { font-size: 16px; }
