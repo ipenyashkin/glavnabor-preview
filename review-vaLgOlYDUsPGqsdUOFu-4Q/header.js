@@ -22,6 +22,23 @@ for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
 }
 window.addEventListener('blur', clearTouchPress);
 
+const headerPhone = document.querySelector('.head-phone');
+headerPhone?.addEventListener('click', async () => {
+  if (navigator.clipboard) {
+    try {
+      await navigator.clipboard.writeText(headerPhone.textContent.trim());
+      return;
+    } catch {
+      // Leave the number selected for manual copying if clipboard access is blocked.
+    }
+  }
+  const range = document.createRange();
+  range.selectNodeContents(headerPhone);
+  const selection = window.getSelection();
+  selection.removeAllRanges();
+  selection.addRange(range);
+});
+
 function focusSectionHeading() {
   const section = document.getElementById(location.hash.slice(1));
   if (!section?.matches('main > section')) return;
