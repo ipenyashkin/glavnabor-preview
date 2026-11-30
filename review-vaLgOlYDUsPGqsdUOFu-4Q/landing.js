@@ -6,7 +6,7 @@ syncHeader();
 window.addEventListener('scroll', syncHeader, { passive: true });
 window.addEventListener('pageshow', syncHeader);
 
-window.addEventListener('hashchange', () => {
+function focusSectionHeading() {
   const section = document.getElementById(location.hash.slice(1));
   if (!section?.matches('main > section')) return;
   const heading = section.querySelector('h1, h2');
@@ -14,7 +14,8 @@ window.addEventListener('hashchange', () => {
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
   }
-});
+}
+window.addEventListener('hashchange', focusSectionHeading);
 
 document.querySelectorAll('a[data-home]').forEach(link => {
   link.addEventListener('click', event => {
@@ -31,27 +32,48 @@ document.querySelectorAll('a[data-home]').forEach(link => {
 const menu = document.querySelector('#mobile-navigation');
 const menuButton = document.querySelector('.nav-trigger');
 menuButton.addEventListener('click', () => {
+  if (menu.open) return;
   menuButton.focus({ preventScroll: true });
   menu.showModal();
+  // Commit the offscreen position before starting the slide.
+  menu.getBoundingClientRect();
+  menu.classList.add('is-visible');
   menuButton.setAttribute('aria-expanded', 'true');
 });
+
+async function closeMenu(destination) {
+  if (!menu.open || !menu.classList.contains('is-visible')) return;
+  menu.classList.remove('is-visible');
+  const slide = menu.getAnimations().find(animation => animation.transitionProperty === 'transform');
+  if (slide) await slide.finished.catch(() => {});
+  menu.close();
+  if (destination) {
+    const sameSection = destination === location.href;
+    location.assign(destination);
+    if (sameSection) requestAnimationFrame(focusSectionHeading);
+  }
+}
+
 menu.addEventListener('close', () => menuButton.setAttribute('aria-expanded', String(menu.open)));
+menu.addEventListener('cancel', event => {
+  event.preventDefault();
+  closeMenu();
+});
+menu.querySelector('[data-dismiss]').addEventListener('click', () => closeMenu());
 menu.querySelector('nav').addEventListener('click', event => {
-  if (event.target.closest('a')) menu.close();
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  closeMenu(link.href);
+});
+menu.addEventListener('click', event => {
+  if (event.target !== menu) return;
+  const rect = menu.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeMenu();
 });
 new ResizeObserver(() => {
-  if (menu.open && !menuButton.getClientRects().length) menu.close();
+  if (menu.open && !menuButton.getClientRects().length) closeMenu();
 }).observe(menuButton);
-
-document.querySelectorAll('dialog').forEach(dialog => {
-  dialog.querySelector('[data-dismiss]').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    const inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
-    if (!inside) dialog.close();
-  });
-});
 
 const help = document.querySelector('.quick-help');
 const helpButton = help.querySelector('.help-trigger');

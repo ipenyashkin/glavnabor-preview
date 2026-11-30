@@ -118,7 +118,6 @@
   text-transform: uppercase;
 }
 .gm-actions .gm-button:hover { background: var(--accent-deep, #303a28); }
-.gm-actions a:focus-visible { outline: 3px solid var(--accent-deep, #303a28); outline-offset: 3px; }
 
 .gm-expense-grid, .gm-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .gm-expense { display: flex; flex-direction: column; align-items: flex-start; min-height: 230px; padding: 22px; background: var(--gm-soft); }
@@ -175,8 +174,8 @@
 .gm-direction:nth-child(2) .gm-prepare { background: var(--surface, #fbfbf6); }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .gm-card, .gm-money-row, .gm-card .gm-icon { transition: transform .22s ease, border-color .22s ease; }
-  .gm-card:hover, .gm-money-row:hover { transform: translateY(-4px); border-color: #a6b297; }
+  .gm-card, .gm-money-row, .gm-card .gm-icon { transition: transform .22s ease; }
+  .gm-card:hover, .gm-money-row:hover { transform: translateY(-4px); }
   .gm-card:hover .gm-icon { transform: scale(1.05); }
 }
 @media (max-width: 1180px) {

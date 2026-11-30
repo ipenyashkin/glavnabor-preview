@@ -141,6 +141,7 @@
   color: var(--guide-ink); background: var(--guide-panel); font: inherit;
   min-height: 46px; min-width: 0;
 }
+.feedback-form input:focus-visible::placeholder { color: currentColor; opacity: .8; }
 .feedback-form small { display: block; margin-top: 6px; color: var(--guide-muted); }
 .feedback-form .guide-btn { min-height: 46px; max-width: 100%; }
 .feedback-form .guide-btn:disabled { opacity: .65; }
