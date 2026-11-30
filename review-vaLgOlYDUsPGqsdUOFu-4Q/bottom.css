@@ -47,8 +47,8 @@
   font-weight: 600;
   line-height: 1.45;
 }
-.guide-docgrid, .guide-docpair, .guide-trio, .guide-steps, .guide-plan, .guide-stack, .guide-after,
-.guide-subhead, .guide-contacts, .guide-fields { display: grid; }
+.guide-docgrid, .guide-docpair, .guide-trio, .guide-steps, .guide-plan, .guide-after,
+.guide-subhead, .guide-fields { display: grid; }
 .guide-docgrid { grid-template-columns: minmax(280px,.65fr) minmax(0,1.35fr); gap: 22px; margin-bottom: 42px; }
 .guide-docpair { grid-template-columns: .75fr 1.25fr; gap: 14px; }
 .guide-card { padding: 24px; border: 1px solid var(--guide-line); border-radius: 22px; background: var(--surface, #fbfbf6); }
@@ -77,7 +77,7 @@
 .guide-docintro { padding: 28px; }
 .guide-docintro .guide-icon { width: 62px; height: 62px; margin-bottom: 28px; }
 .guide-docintro h3 { font-size: clamp(28px, 3vw, 42px); line-height: 1; letter-spacing: -.045em; }
-.guide-btn, .guide-pills a {
+.guide-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 56px; padding: 12px 22px; border: 1px solid rgba(248,250,239,.35); border-radius: 999px;
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
@@ -98,7 +98,6 @@
 .guide-after strong { display: block; font-size: clamp(32px, 4vw, 50px); letter-spacing: -.04em; font-weight: 850; line-height: 1; }
 .guide-small { color: var(--guide-muted); margin-bottom: 14px; }
 .guide-plan { grid-template-columns: minmax(320px,.8fr) minmax(0,1.2fr); gap: 22px; margin-bottom: 24px; }
-.guide-stack { gap: 14px; }
 .guide-bigstat { min-height: 260px; padding: 28px; display: flex; flex-direction: column; justify-content: center; align-items: start; }
 .guide-bigstat .guide-small { color: #ecf0e5; }
 .guide-bigstat strong { font-size: clamp(52px, 6vw, 86px); font-weight: 900; line-height: .95; letter-spacing: -.04em; }
@@ -120,17 +119,12 @@
 .guide-result .guide-btn { border: 1px solid var(--line, #d9ddcf); }
 .guide-form[hidden], .guide-result[hidden] { display: none; }
 #guide-contacts-title { letter-spacing: -.035em; }
-.guide-contacts { grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 54px); align-items: stretch; }
-.guide-phone { display: block; font-size: clamp(34px, 4vw, 56px); font-weight: 900; letter-spacing: -.045em; line-height: 1; color: var(--guide-ink); width: fit-content; }
-.guide-phone + p { margin-top: 18px; }
 .guide-textlink { display: inline-block; margin-top: 12px; color: var(--guide-primary); font-weight: 750; font-size: 16px; }
 .guide-textlink:hover { color: var(--accent-deep, #303a28); }
-.guide-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.guide-pills a { min-height: 44px; padding: 8px 14px; border-radius: 999px; background: var(--guide-soft); color: var(--guide-primary); font-size: 14px; }
-.guide-pills a:hover { color: var(--surface, #fbfbf6); background: var(--guide-primary); }
 .feedback-form {
   display: grid; align-content: start; gap: 18px;
-  min-width: 0; padding: clamp(24px, 3vw, 50px); border: 0;
+  width: min(100%, 40rem); min-width: 0;
+  padding: clamp(24px, 3vw, 50px); border: 0;
 }
 .feedback-form:focus { outline: none; }
 .feedback-form h3 { font-size: clamp(30px, 3.2vw, 46px); }
@@ -163,9 +157,9 @@
   .guide-head { margin-bottom: 32px; }
   .guide-head h2 { font-size: clamp(38px, 12vw, 54px); }
   .guide-head p, .guide-subhead p { font-size: 16px; }
-  .guide-docpair, .guide-trio, .guide-steps, .guide-fields, .guide-contacts { grid-template-columns: minmax(0,1fr); }
+  .guide-docpair, .guide-trio, .guide-steps, .guide-fields { grid-template-columns: minmax(0,1fr); }
   .guide-card, .guide-docintro, .guide-form { padding: 22px; }
-  .guide-docgrid, .guide-contacts { gap: 14px; }
+  .guide-docgrid { gap: 14px; }
   .guide-trio .guide-card, .guide-steps .guide-card, .guide-bigstat { min-height: 0; }
   .guide-bigstat { padding-block: 28px; }
   .guide-fields { gap: 14px; margin-top: 24px; }
@@ -174,7 +168,6 @@
 @media (max-width: 380px) {
   .guide-section { --guide-gutter: 16px; }
   .guide-card, .guide-form { padding: 18px; }
-  .guide-phone { font-size: 31px; }
 }
 @media (max-width: 769px) {
   #guide-docs-title { font-size: clamp(32px, 9.5vw, 54px); }

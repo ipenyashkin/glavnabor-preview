@@ -19,9 +19,9 @@
   </script>
   <link rel="stylesheet" href="review-vaLgOlYDUsPGqsdUOFu-4Q/layout.css?v=74c7b8db9c">
   <link rel="stylesheet" href="review-vaLgOlYDUsPGqsdUOFu-4Q/middle.css?v=99d9d290ce">
-  <link rel="stylesheet" href="review-vaLgOlYDUsPGqsdUOFu-4Q/bottom.css?v=7b0808f782">
+  <link rel="stylesheet" href="review-vaLgOlYDUsPGqsdUOFu-4Q/bottom.css?v=fa049e4d65">
   <script defer src="review-vaLgOlYDUsPGqsdUOFu-4Q/header.js?v=384a7c7dac"></script>
-  <script defer src="review-vaLgOlYDUsPGqsdUOFu-4Q/landing.js?v=d78723d55a"></script>
+  <script defer src="review-vaLgOlYDUsPGqsdUOFu-4Q/landing.js?v=39e7d15176"></script>
 </head>
 <body id="top">
   <a class="skip" href="#intro">К содержанию</a>
@@ -313,50 +313,32 @@
     <header class="guide-head">
       <span class="guide-label">Контакты</span>
       <h2 id="guide-contacts-title">Часы работы и консультации</h2>
-      <p>Консультанты отвечают на вопросы об условиях службы, документах и выплатах.</p>
-      <a class="guide-textlink" href="#feedback">Перейти к форме консультации по выплатам</a>
     </header>
-    <div class="guide-contacts">
-      <div class="guide-stack">
-        <article class="guide-card">
-          <span class="guide-label">Время работы</span>
-          <span class="guide-phone">09:00–22:00</span>
-          <p>По телефону — ежедневно, включая выходные. Онлайн-сопровождение доступно круглосуточно.</p>
-        </article>
-        <article class="guide-card"><span class="guide-small">Условия</span><h3>Что зависит от региона</h3><p>Регион устанавливает размеры местных выплат и условия поддержки семьи. Для проверки конкретной меры важны место жительства, статус получателя и дата обращения.</p><a class="guide-textlink" href="#family">Льготы и гарантии</a></article>
-        <article class="guide-card"><h4>Официальные разъяснения</h4><div class="guide-pills"><a href="https://sfr.gov.ru/grazhdanam/socialnaya_podderzhka/federal_beneficiaries/edv">ЕДВ ветеранам</a><a href="https://www.nalog.gov.ru/rn28/news/activities_fts/16609840/">Имущественная льгота</a></div></article>
+    <form id="feedback" class="guide-card feedback-form" method="post" aria-labelledby="feedback-title" aria-describedby="feedback-required" tabindex="-1">
+      <h3 id="feedback-title">Оставить заявку</h3>
+      <div>
+        <label for="feedback-name">ФИО <span aria-hidden="true">*</span></label>
+        <input id="feedback-name" name="full_name" autocomplete="name" maxlength="120" placeholder="Иванов Иван Иванович" required>
       </div>
-      <form id="feedback" class="guide-card feedback-form" method="post" aria-labelledby="feedback-title" aria-describedby="feedback-required" tabindex="-1">
-        <h3 id="feedback-title">Оставить заявку</h3>
-        <div>
-          <label for="feedback-name">ФИО <span aria-hidden="true">*</span></label>
-          <input id="feedback-name" name="full_name" autocomplete="name" maxlength="120" placeholder="Иванов Иван Иванович" required>
-        </div>
-        <div>
-          <label for="feedback-phone">Телефон <span aria-hidden="true">*</span></label>
-          <input id="feedback-phone" name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+7 (___) ___-__-__" aria-describedby="feedback-required">
-        </div>
-        <div>
-          <label for="feedback-region">Регион</label>
-          <input id="feedback-region" name="region" autocomplete="address-level1" maxlength="100" placeholder="Москва">
-        </div>
-        <div>
-          <label for="feedback-messenger">Мессенджер <span aria-hidden="true">*</span></label>
-          <input id="feedback-messenger" name="messenger" maxlength="150" placeholder="@ivanov" aria-describedby="feedback-required">
-        </div>
-        <div>
-          <label for="feedback-time">Время звонка</label>
-          <input id="feedback-time" name="callback_time" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="ЧЧ:ММ" aria-describedby="feedback-time-hint">
-          <small id="feedback-time-hint">По Московскому времени.</small>
-        </div>
-        <div>
-          <button class="guide-btn" type="submit" disabled>Получить консультацию</button>
-          <small id="feedback-required">* Обязательные поля. Телефон или мессенджер — на выбор.</small>
-          <p class="feedback-status" role="status" aria-live="polite"></p>
-          <noscript><p>Отправка заявок пока не подключена.</p></noscript>
-        </div>
-      </form>
-    </div>
+      <div>
+        <label for="feedback-phone">Телефон <span aria-hidden="true">*</span></label>
+        <input id="feedback-phone" name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+7 (___) ___-__-__" aria-describedby="feedback-required">
+      </div>
+      <div>
+        <label for="feedback-region">Регион</label>
+        <input id="feedback-region" name="region" autocomplete="address-level1" maxlength="100" placeholder="Москва">
+      </div>
+      <div>
+        <label for="feedback-messenger">Мессенджер <span aria-hidden="true">*</span></label>
+        <input id="feedback-messenger" name="messenger" maxlength="150" placeholder="@ivanov" aria-describedby="feedback-required">
+      </div>
+      <div>
+        <button class="guide-btn" type="submit" disabled>Получить консультацию</button>
+        <small id="feedback-required">* Обязательные поля. Телефон или мессенджер — на выбор.</small>
+        <p class="feedback-status" role="status" aria-live="polite"></p>
+        <noscript><p>Отправка заявок пока не подключена.</p></noscript>
+      </div>
+    </form>
   </div>
 </section>
 
