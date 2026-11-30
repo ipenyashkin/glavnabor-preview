@@ -29,17 +29,17 @@ button, summary { cursor: pointer; }
 button { color: inherit; }
 a { color: inherit; text-decoration: none; }
 :where(a, button, input, select, textarea, [tabindex="-1"]):focus-visible { outline: none; }
-.glass-olive, .gm-button, .guide-btn, .guide-foot {
+.glass-olive, .gm-button, .guide-btn {
   --focus-fill: var(--surface);
   --focus-ink: var(--ink);
 }
-:root :is(a[href]:not(.small-glass), button[type="submit"], input, select, textarea):not(:where(.site-head *, .menu-sheet *, .feedback-form *)):focus-visible {
+:root :is(a[href]:not(.small-glass), button[type="submit"], input, select, textarea):not(:where(.site-head *, .menu-sheet *, .feedback-form *, .guide-footend a)):focus-visible {
   background: var(--focus-fill, var(--ink));
   color: var(--focus-ink, var(--surface));
   text-shadow: none;
 }
 @media (forced-colors: active) {
-  :root :is(a[href]:not(.small-glass), button[type="submit"], input, select, textarea):not(:where(.site-head *, .menu-sheet *, .feedback-form *)):focus-visible {
+  :root :is(a[href]:not(.small-glass), button[type="submit"], input, select, textarea):not(:where(.site-head *, .menu-sheet *, .feedback-form *, .guide-footend a)):focus-visible {
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;
@@ -57,9 +57,9 @@ a { color: inherit; text-decoration: none; }
 .skip:focus { transform: none; }
 
 .site-head { z-index: 5; position: fixed; inset: 0 0 auto; color: #fff; transition: background-color .18s, color .18s; }
-.site-head, .menu-sheet, .feedback-form { -webkit-tap-highlight-color: transparent; }
-.head-nav a, .head-tools a, .menu-sheet nav a, .feedback-form button { position: relative; }
-:is(.site-head a, .nav-trigger, .menu-sheet nav a, .feedback-form button):focus-visible::before {
+.site-head, .menu-sheet, .feedback-form, .guide-footend a { -webkit-tap-highlight-color: transparent; }
+.head-nav a, .head-tools a, .menu-sheet nav a, .feedback-form button, .guide-footend a { position: relative; }
+:is(.site-head a, .nav-trigger, .menu-sheet nav a, .feedback-form button, .guide-footend a):focus-visible::before {
   content: "";
   position: absolute;
   inset-inline-start: var(--focus-mark-offset, 0);
@@ -70,7 +70,7 @@ a { color: inherit; text-decoration: none; }
   pointer-events: none;
 }
 .head-tools { --focus-mark-offset: 4px; }
-.menu-sheet nav { --focus-mark-offset: -7px; }
+.menu-sheet nav, .guide-footend a { --focus-mark-offset: -7px; }
 .feedback-form button { --focus-mark-offset: 12px; }
 .site-head.is-sticky { background: #f9faf4f7; color: var(--ink); box-shadow: 0 1px 5px #252d2117; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
 .head-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
@@ -78,7 +78,6 @@ a { color: inherit; text-decoration: none; }
 .nav-line .head-row { height: 60px; padding-inline-start: calc(var(--logo-size) + 28px); }
 .site-logo { position: absolute; z-index: 1; inset-inline-start: 0; top: 6px; display: block; flex: none; }
 .site-logo img { display: block; width: var(--logo-size); height: auto; }
-.site-head:not(.is-sticky) .head-nav { text-shadow: 0 1px 6px #111a11bf; }
 .head-nav, .head-tools, .channel-icons { display: flex; align-items: center; }
 .head-tools, .channel-icons { gap: 10px; }
 .head-nav { gap: clamp(18px, 2.2vw, 34px); }
@@ -88,6 +87,20 @@ a { color: inherit; text-decoration: none; }
 .small-glass, .nav-trigger { width: var(--header-icon-size); height: var(--header-icon-size); color: var(--ink); background: linear-gradient(150deg,#f9fbf2eb,#e4e8dbbf); box-shadow: inset 0 0 0 1px #fffc; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .head-tools .ico { width: 21px; height: 21px; }
 .nav-trigger { display: none; flex: none; }
+
+.site-head:not(.is-sticky) .head-nav { text-shadow: 0 1px 6px #111a11bf; }
+.site-head:not(.is-sticky) .head-nav, .feedback-form button, .guide-footend {
+  --hover-ink: #e5f5c1;
+  --pressed-ink: #ffeaa8;
+}
+@media (hover: hover) {
+  :is(.head-nav a, .head-tools .small-glass, .nav-trigger, .menu-sheet nav a, .feedback-form button:enabled, .guide-footend a):hover {
+    color: var(--hover-ink, #4a6629);
+  }
+}
+:is(.head-nav a, .head-tools .small-glass, .nav-trigger, .menu-sheet nav a, .feedback-form button:enabled, .guide-footend a):is(:active, .is-pressed) {
+  color: var(--pressed-ink, #80420f);
+}
 
 .glass {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;

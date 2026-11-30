@@ -17,7 +17,7 @@ function clearTouchPress() {
 document.addEventListener('pointerdown', event => {
   if (event.pointerType === 'mouse' || !event.isPrimary || event.button !== 0) return;
   clearTouchPress();
-  pressedControl = event.target.closest('.drawer-icons .small-glass, .help-trigger');
+  pressedControl = event.target.closest('.small-glass, .nav-trigger, .head-nav a, .menu-sheet nav a, .help-trigger, .feedback-form button:enabled, .guide-footend a');
   if (pressedControl) {
     pressedPointerId = event.pointerId;
     pressedControl.classList.add('is-pressed');
