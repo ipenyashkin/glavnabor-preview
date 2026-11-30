@@ -56,7 +56,7 @@ a { color: inherit; text-decoration: none; }
 .skip { position: fixed; z-index: 10; left: 12px; top: 8px; transform: translateY(-170%); padding: 12px 20px; background: var(--surface); color: var(--ink); border-radius: 999px; }
 .skip:focus { transform: none; }
 
-.site-head { z-index: 5; position: fixed; inset: 0 0 auto; color: #fff; transition: background-color .18s, color .18s; }
+.site-head { z-index: 5; position: fixed; inset: 0 0 auto; color: var(--ink); transition: background-color .18s; }
 .site-head, .menu-sheet, .feedback-form, .guide-footend a { -webkit-tap-highlight-color: transparent; }
 .head-nav a, .head-tools a, .menu-sheet nav a, .feedback-form button, .guide-footend a { position: relative; }
 :is(.site-head a, .head-phone, .nav-trigger, .menu-sheet nav a, .feedback-form button, .guide-footend a):focus-visible::before {
@@ -72,7 +72,7 @@ a { color: inherit; text-decoration: none; }
 .head-tools { --focus-mark-offset: 4px; }
 .menu-sheet nav, .guide-footend a { --focus-mark-offset: -7px; }
 .feedback-form button { --focus-mark-offset: 12px; }
-.site-head.is-sticky { background: #f9faf4f7; color: var(--ink); box-shadow: 0 1px 5px #252d2117; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.site-head.is-sticky { background: #f9faf4f7; box-shadow: 0 1px 5px #252d2117; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
 .head-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .first-line .head-row { position: relative; justify-content: flex-end; height: 80px; }
 .nav-line .head-row { height: 60px; padding-inline-start: calc(var(--logo-size) + 28px); }
@@ -99,8 +99,7 @@ a { color: inherit; text-decoration: none; }
 }
 .nav-trigger { display: none; flex: none; }
 
-.site-head:not(.is-sticky) .head-nav { text-shadow: 0 1px 6px #111a11bf; }
-.site-head:not(.is-sticky) .head-nav, .feedback-form button, .guide-footend {
+.feedback-form button, .guide-footend {
   --hover-ink: #e5f5c1;
   --pressed-ink: #ffeaa8;
 }
@@ -144,9 +143,18 @@ a { color: inherit; text-decoration: none; }
 .glass-olive { --glass-text: #fff; --glass-edge: #e1e8c66b; --glass-bg: linear-gradient(155deg, #6a7959d9, #435237e8 56%, #37442ee6); --glass-hover: #2f3c26; }
 .glass-light { --glass-text: #273020; --glass-edge: #ffffffe6; --glass-bg: linear-gradient(154deg, #fffff8e8, #dce3d1cb); --glass-hover: #f8fbee; }
 
-.cover { display: grid; align-items: start; position: relative; isolation: isolate; min-height: 100vh; min-height: 100svh; padding: calc(var(--header-space) + clamp(28px, 5vh, 60px)) 0 90px; color: #fff; background: #2e3229 url('assets/center-facade.webp') center / cover; }
-.section-entry .cover { background-image: none; }
-.cover-shade { position: absolute; inset: 0; pointer-events: none; z-index: -1; background: linear-gradient(90deg, rgba(14,20,13,.55), rgba(12,17,10,.39) 70%), linear-gradient(180deg, rgba(15,21,13,.12), transparent 28%); }
+.cover {
+  --cover-lighting: linear-gradient(90deg, #f3f0e4d1, #f3f0e4cc 77%, #f3f0e41f);
+  --cover-top-lighting: linear-gradient(180deg, #f3f0e4cc var(--header-space), #f3f0e400 calc(var(--header-space) + 120px));
+  display: grid;
+  align-items: start;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--header-space) + clamp(28px, 5vh, 60px)) 0 90px;
+  background: var(--cover-top-lighting), var(--cover-lighting), #d7d3c1 url('assets/khaki-carbon.webp') center / cover;
+}
 .hero-body :is(h1,p) { margin: 0; }
 .hero-body h1 { max-width: 65%; font-size: 3.2rem; font-weight: 720; line-height: 1.5; letter-spacing: .025em; }
 .hero-body .hero-lead { max-width: 50%; margin: 3rem 0 4rem; font-size: 1.8rem; font-weight: 530; letter-spacing: .025em; line-height: 1.8; }
@@ -253,7 +261,11 @@ a { color: inherit; text-decoration: none; }
   :root { --logo-size: clamp(56px, 16vh, 76px); }
 }
 @media (max-width: 770px) {
-  .cover { padding: calc(var(--header-space) + clamp(28px, 6vh, 54px)) 0 84px; background-position: 68% center; }
+  .cover {
+    --cover-top-lighting: none;
+    --cover-lighting: linear-gradient(90deg, #f3f0e4cc, #f3f0e4c7);
+    padding: calc(var(--header-space) + clamp(28px, 6vh, 54px)) 0 84px;
+  }
   .hero-body h1 { max-width: 100%; font-size: 2rem; line-height: 1.4; letter-spacing: .015em; }
   .hero-body .hero-lead { max-width: 100%; margin: 2rem 0 clamp(48px, 12.8vh, 112px); font-size: 1.2rem; letter-spacing: .015em; line-height: 1.8; }
   .hero-actions { display: grid; gap: 9px; grid-template-columns: 1fr; }

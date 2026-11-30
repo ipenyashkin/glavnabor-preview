@@ -30,17 +30,6 @@ help.addEventListener('focusout', event => {
   if (event.relatedTarget && !help.contains(event.relatedTarget)) setHelp(false);
 });
 
-// On direct section links, fetch the background only when the first screen comes into view.
-if (document.documentElement.classList.contains('section-entry')) {
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) {
-      document.documentElement.classList.remove('section-entry');
-      observer.disconnect();
-    }
-  });
-  observer.observe(document.querySelector('.cover'));
-}
-
 const feedback = document.getElementById('feedback');
 const sendButton = feedback.querySelector('[type="submit"]');
 const feedbackStatus = feedback.querySelector('[role="status"]');
