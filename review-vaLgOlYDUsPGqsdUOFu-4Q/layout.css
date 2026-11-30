@@ -105,12 +105,27 @@ a { color: inherit; text-decoration: none; }
   --pressed-ink: #ffeaa8;
 }
 @media (hover: hover) {
-  :is(.head-nav a, .head-tools .small-glass, .nav-trigger, .menu-sheet nav a, .feedback-form button:enabled, .guide-footend a):hover {
+  :is(.head-nav a, .nav-trigger, .menu-sheet nav a, .feedback-form button:enabled, .guide-footend a):hover {
     color: var(--hover-ink, #4a6629);
   }
+  .channel-icons .small-glass:hover {
+    color: #30451e;
+    background: #b8c7a5;
+  }
 }
-:is(.head-nav a, .head-tools .small-glass, .nav-trigger, .menu-sheet nav a, .feedback-form button:enabled, .guide-footend a):is(:active, .is-pressed) {
+:is(.head-nav a, .nav-trigger, .menu-sheet nav a, .feedback-form button:enabled, .guide-footend a):is(:active, .is-pressed) {
   color: var(--pressed-ink, #80420f);
+}
+.channel-icons .small-glass:is(:active, .is-pressed) {
+  color: white;
+  background: var(--accent-deep);
+}
+@media (forced-colors: active) {
+  .channel-icons .small-glass:is(:hover, :active, .is-pressed) {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background: Highlight;
+  }
 }
 
 .glass {

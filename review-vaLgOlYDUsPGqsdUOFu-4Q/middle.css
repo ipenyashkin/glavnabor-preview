@@ -12,6 +12,11 @@
   color: var(--gm-ink);
   background: var(--surface, #fbfbf6);
 }
+#support {
+  min-height: 0;
+  padding-block-end: clamp(24px, 2.5vw, 36px);
+}
+#principles:not(:target) { padding-block-start: clamp(24px, 2.5vw, 36px); }
 .gm-section *, .gm-section *::before, .gm-section *::after { box-sizing: border-box; }
 .gm-gray { background: var(--paper, #f1f1e9); }
 .gm-bound { max-width: 1240px; margin-inline: auto; }
