@@ -100,25 +100,6 @@ const feedbackStatus = feedback.querySelector('[role="status"]');
 const phoneField = feedback.elements.phone;
 const nameField = feedback.elements.full_name;
 const messengerField = feedback.elements.messenger;
-const timeField = feedback.elements.callback_time;
-
-function formatCallTime() {
-  const value = timeField.value.trim();
-  timeField.setCustomValidity('');
-  if (!value) {
-    timeField.value = '';
-    return;
-  }
-  const match = /^(\d{1,2}):?(\d{2})$/.exec(value);
-  if (!match || Number(match[1]) > 23 || Number(match[2]) > 59) {
-    timeField.setCustomValidity('Введите время в формате ЧЧ:ММ, например 14:35.');
-    return;
-  }
-  timeField.value = match[1].padStart(2, '0') + ':' + match[2];
-}
-
-timeField.addEventListener('input', () => timeField.setCustomValidity(''));
-timeField.addEventListener('blur', formatCallTime);
 
 function validateFeedback() {
   nameField.setCustomValidity(nameField.value.trim() ? '' : 'Введите ФИО.');
@@ -140,7 +121,6 @@ feedback.addEventListener('input', () => {
 feedback.addEventListener('submit', event => {
   event.preventDefault();
   validateFeedback();
-  formatCallTime();
   if (!feedback.reportValidity()) return;
 
   feedbackStatus.textContent = 'Отправка пока не подключена. Заявка осталась в форме.';
