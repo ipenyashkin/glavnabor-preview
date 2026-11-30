@@ -82,8 +82,8 @@ a { color: inherit; text-decoration: none; }
 .head-tools, .channel-icons { gap: 10px; }
 .head-nav { gap: clamp(18px, 2.2vw, 34px); }
 .head-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 4px; border-radius: 999px; font-size: 18px; font-weight: 750; white-space: nowrap; }
-.small-glass, .nav-trigger, .close-dialog, .film-toggle, .help-trigger { display: inline-grid; place-items: center; border: 0; padding: 0; }
-.small-glass, .nav-trigger, .film-toggle, .help-trigger { border-radius: 50%; }
+.small-glass, .nav-trigger, .close-dialog, .help-trigger { display: inline-grid; place-items: center; border: 0; padding: 0; }
+.small-glass, .nav-trigger, .help-trigger { border-radius: 50%; }
 .small-glass, .nav-trigger { width: var(--header-icon-size); height: var(--header-icon-size); color: var(--ink); background: linear-gradient(150deg,#f9fbf2eb,#e4e8dbbf); box-shadow: inset 0 0 0 1px #fffc; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .head-tools .ico { width: 21px; height: 21px; }
 .nav-trigger { display: none; flex: none; }
@@ -118,22 +118,15 @@ a { color: inherit; text-decoration: none; }
 .glass-olive { --glass-text: #fff; --glass-edge: #e1e8c66b; --glass-bg: linear-gradient(155deg, #6a7959d9, #435237e8 56%, #37442ee6); --glass-hover: #2f3c26; }
 .glass-light { --glass-text: #273020; --glass-edge: #ffffffe6; --glass-bg: linear-gradient(154deg, #fffff8e8, #dce3d1cb); --glass-hover: #f8fbee; }
 
-.cover { display: grid; align-items: start; position: relative; isolation: isolate; min-height: 100vh; min-height: 100svh; padding: calc(var(--header-space) + clamp(28px, 5vh, 60px)) 0 90px; color: #fff; background: #2e3229 url('assets/cssvo-cover.jpg') center / cover; }
-.cover-film, .cover-shade { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.cover-film { z-index: -2; object-fit: cover; }
+.cover { display: grid; align-items: start; position: relative; isolation: isolate; min-height: 100vh; min-height: 100svh; padding: calc(var(--header-space) + clamp(28px, 5vh, 60px)) 0 90px; color: #fff; background: #2e3229 url('assets/center-facade.webp') center / cover; }
 .section-entry .cover { background-image: none; }
-.cover-film:not(.has-frame) { opacity: 0; }
-.cover-shade { z-index: -1; background: linear-gradient(90deg, rgba(14,20,13,.55), rgba(12,17,10,.39) 70%), linear-gradient(180deg, rgba(15,21,13,.12), transparent 28%); }
+.cover-shade { position: absolute; inset: 0; pointer-events: none; z-index: -1; background: linear-gradient(90deg, rgba(14,20,13,.55), rgba(12,17,10,.39) 70%), linear-gradient(180deg, rgba(15,21,13,.12), transparent 28%); }
 .hero-body :is(h1,p) { margin: 0; }
 .hero-body h1 { max-width: 65%; font-size: 3.2rem; font-weight: 720; line-height: 1.5; letter-spacing: .025em; }
 .hero-body .hero-lead { max-width: 50%; margin: 3rem 0 4rem; font-size: 1.8rem; font-weight: 530; letter-spacing: .025em; line-height: 1.8; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 48px; }
 .hero-actions .glass { min-width: 271px; min-height: 54px; padding: 12px 32px; font-size: 18px; }
 .hero-actions .ico { width: 21px; height: 21px; }
-.playback { position: absolute; inset: auto 0 20px; pointer-events: none; }
-.film-toggle { pointer-events: auto; width: 36px; height: 36px; color: white; border: 1px solid #ffffff63; background: #1b221d70; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-.film-toggle .ico { width: 16px; height: 16px; }
-.film-toggle[data-paused="true"] { width: auto; border-radius: 999px; padding-inline: 13px; font-size: 12px; }
 
 .menu-sheet, .drawer-icons, .menu-sheet::backdrop {
   transition-duration: 760ms;
@@ -175,12 +168,8 @@ a { color: inherit; text-decoration: none; }
 .drawer-icons .small-glass { width: min(46px, 13dvh); height: min(46px, 13dvh); pointer-events: auto; }
 .drawer-icons .ico { width: 22px; height: 22px; }
 
-:is(.small-glass, .nav-trigger, .close-dialog, .film-toggle, .help-trigger) {
+:is(.small-glass, .nav-trigger, .close-dialog, .help-trigger) {
   -webkit-tap-highlight-color: transparent;
-}
-.film-toggle {
-  --icon-pressed-bg: var(--surface);
-  --icon-pressed-ink: var(--ink);
 }
 .help-trigger[aria-expanded="true"] {
   color: var(--ink);
@@ -194,7 +183,7 @@ a { color: inherit; text-decoration: none; }
     box-shadow: none;
   }
 }
-:is(.drawer-icons .small-glass, .help-trigger, .film-toggle):is(:active, .is-pressed, :focus-visible) {
+:is(.drawer-icons .small-glass, .help-trigger):is(:active, .is-pressed, :focus-visible) {
   color: var(--icon-pressed-ink, white);
   background: var(--icon-pressed-bg, var(--accent-deep));
   border-color: transparent;
@@ -202,7 +191,7 @@ a { color: inherit; text-decoration: none; }
   outline: none;
 }
 @media (forced-colors: active) {
-  :is(.drawer-icons .small-glass, .help-trigger, .film-toggle):is(:active, .is-pressed, :focus-visible, [aria-expanded="true"]) {
+  :is(.drawer-icons .small-glass, .help-trigger):is(:active, .is-pressed, :focus-visible, [aria-expanded="true"]) {
     forced-color-adjust: none;
     color: HighlightText;
     background: Highlight;
@@ -238,14 +227,13 @@ a { color: inherit; text-decoration: none; }
   :root { --logo-size: clamp(56px, 16vh, 76px); }
 }
 @media (max-width: 770px) {
-  .cover { padding: calc(var(--header-space) + clamp(28px, 6vh, 54px)) 0 84px; }
+  .cover { padding: calc(var(--header-space) + clamp(28px, 6vh, 54px)) 0 84px; background-position: 68% center; }
   .hero-body h1 { max-width: 100%; font-size: 2rem; line-height: 1.4; letter-spacing: .015em; }
   .hero-body .hero-lead { max-width: 100%; margin: 2rem 0 clamp(48px, 12.8vh, 112px); font-size: 1.2rem; letter-spacing: .015em; line-height: 1.8; }
   .hero-actions { display: grid; gap: 9px; grid-template-columns: 1fr; }
   .hero-actions .glass { min-height: 45px; min-width: 0; padding: 10px 14px; font-size: 16px; }
   .hero-actions .ico { width: 18px; height: 18px; }
   .help-trigger { width: 56px; height: 56px; }
-  .playback { bottom: 23px; }
 }
 @media (max-width: 370px) {
   :root { --gutter: 16px; --header-icon-size: 32px; }

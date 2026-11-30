@@ -30,69 +30,16 @@ help.addEventListener('focusout', event => {
   if (event.relatedTarget && !help.contains(event.relatedTarget)) setHelp(false);
 });
 
-const cover = document.querySelector('.cover');
-const film = cover.querySelector('.cover-film');
-const playback = cover.querySelector('.film-toggle');
-const pauseIcon = playback.firstElementChild;
-const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-function prefersAutoplay() {
-  return !motion.matches && !navigator.connection?.saveData;
+// On direct section links, fetch the background only when the first screen comes into view.
+if (document.documentElement.classList.contains('section-entry')) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      document.documentElement.classList.remove('section-entry');
+      observer.disconnect();
+    }
+  });
+  observer.observe(document.querySelector('.cover'));
 }
-let wantsPlayback = prefersAutoplay();
-let coverInView = false;
-
-function showPlaybackState() {
-  const paused = film.paused;
-  playback.hidden = !!film.error;
-  playback.dataset.paused = String(paused);
-  playback.setAttribute('aria-label', paused ? 'Включить фоновое видео' : 'Приостановить фоновое видео');
-  playback.replaceChildren(paused ? 'Включить видео' : pauseIcon);
-}
-
-function updatePlayback() {
-  if (!coverInView || document.hidden || !wantsPlayback) {
-    film.pause();
-    return;
-  }
-  if (!film.hasAttribute('src')) film.src = film.dataset.src;
-  if (film.paused && !film.error) {
-    film.play().catch(showPlaybackState);
-  }
-}
-
-function syncCover() {
-  const bounds = cover.getBoundingClientRect();
-  coverInView = bounds.bottom > head.offsetHeight + 1 && bounds.top < window.innerHeight;
-  if (coverInView) document.documentElement.classList.remove('section-entry');
-  updatePlayback();
-}
-
-film.addEventListener('play', showPlaybackState);
-film.addEventListener('playing', () => film.classList.add('has-frame'));
-film.addEventListener('pause', showPlaybackState);
-film.addEventListener('error', () => {
-  film.classList.remove('has-frame');
-  playback.hidden = true;
-});
-playback.addEventListener('click', () => {
-  wantsPlayback = film.paused;
-  syncCover();
-});
-motion.addEventListener('change', () => {
-  wantsPlayback = prefersAutoplay();
-  updatePlayback();
-});
-document.addEventListener('visibilitychange', syncCover);
-window.addEventListener('pageshow', event => {
-  if (event.persisted) syncCover();
-});
-function watchCover() {
-  const observer = new IntersectionObserver(syncCover, {threshold: [0, 0.25, 1]});
-  observer.observe(cover);
-  showPlaybackState();
-}
-if (document.readyState === 'complete') watchCover();
-else window.addEventListener('load', watchCover, {once: true});
 
 const feedback = document.getElementById('feedback');
 const sendButton = feedback.querySelector('[type="submit"]');
