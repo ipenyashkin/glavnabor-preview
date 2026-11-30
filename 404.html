@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <base href="/glavnabor-preview/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fbfbf6">
+  <title>404 — Страница не найдена | ГлавНабор</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="review-vaLgOlYDUsPGqsdUOFu-4Q/assets/favicon.png" sizes="64x64" type="image/png">
+  <link rel="stylesheet" href="review-vaLgOlYDUsPGqsdUOFu-4Q/layout.css?v=6470217ca4">
+  <link rel="stylesheet" href="review-vaLgOlYDUsPGqsdUOFu-4Q/bottom.css?v=7b0808f782">
+  <style>
+    .error-page {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+    .error-header .frame {
+      display: flex;
+      align-items: center;
+      padding-block: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .error-brand { display: block; border-radius: 4px; }
+    .error-brand img { display: block; width: clamp(88px, 9vw, 120px); height: auto; }
+    .error-main {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      align-content: center;
+      align-items: center;
+      padding-block: clamp(48px, 10vh, 112px);
+    }
+    .error-code {
+      width: max-content;
+      margin: 0;
+      color: var(--accent);
+      background: url("review-vaLgOlYDUsPGqsdUOFu-4Q/assets/favicon.png") center / .2em .2em no-repeat;
+      font-size: clamp(128px, 18vw, 252px);
+      font-weight: 650;
+      font-variant-numeric: lining-nums tabular-nums;
+      letter-spacing: -.025em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .error-detail {
+      border-inline-start: 1px solid var(--line);
+      padding: 8px 0 8px clamp(32px, 5.5vw, 76px);
+    }
+    .error-detail h1 {
+      margin: 0;
+      max-width: 12ch;
+      font-size: clamp(40px, 4.9vw, 68px);
+      font-weight: 760;
+      line-height: 1.06;
+      letter-spacing: -.025em;
+      text-wrap: balance;
+    }
+    .error-detail p {
+      max-width: 32ch;
+      margin: 20px 0 28px;
+      color: var(--muted);
+      font-size: clamp(16px, 1.45vw, 20px);
+      line-height: 1.55;
+    }
+    .error-home {
+      --glass-bg: linear-gradient(155deg, #59694c, #3c4932);
+      min-height: 48px;
+      padding-inline: 30px;
+      font-size: 16px;
+    }
+    @media (hover: hover) {
+      .error-home:hover { color: #e5f5c1; }
+    }
+    .error-home:active { color: #ffeaa8; }
+    .error-brand:focus-visible, .error-home:focus-visible {
+      outline: 2px solid CanvasText;
+      outline-offset: 4px;
+    }
+    @media (max-width: 680px) {
+      .error-main { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+      .error-code { font-size: clamp(104px, 29vw, 176px); }
+      .error-detail { border: 0; padding: 0; }
+      .error-detail p { margin: 16px 0 24px; }
+    }
+  </style>
+</head>
+<body class="error-page">
+  <header class="error-header">
+    <div class="frame">
+      <a class="error-brand" href="./" aria-label="ГлавНабор, на главную">
+        <img src="review-vaLgOlYDUsPGqsdUOFu-4Q/assets/glavnabor-logo-128.webp" srcset="review-vaLgOlYDUsPGqsdUOFu-4Q/assets/glavnabor-logo-256.webp 2x"
+          width="128" height="128" alt="ГлавНабор">
+      </a>
+    </div>
+  </header>
+  <main class="frame error-main">
+    <p class="error-code">404</p>
+    <div class="error-detail">
+      <h1>Страница не найдена</h1>
+      <p>Проверьте адрес или вернитесь на главную страницу сайта.</p>
+      <a class="glass glass-olive error-home" href="./">На главную</a>
+    </div>
+  </main>
+  <footer class="guide-foot">
+    <div class="guide-footend"><a href="./" aria-label="© ГлавНабор 2026, на главную">© ГлавНабор 2026</a></div>
+  </footer>
+</body>
+</html>
