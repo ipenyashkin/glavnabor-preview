@@ -14,7 +14,7 @@
   --surface: #fbfbf6;
   --gutter: clamp(20px, 3.2vw, 48px);
   --header-space: 140px;
-  --header-icon-size: 52px;
+  --header-icon-size: 42px;
   --logo-size: calc(var(--header-space) - 12px);
   color: var(--ink);
   background: var(--surface);
@@ -67,13 +67,11 @@ a { color: inherit; text-decoration: none; }
 .head-nav, .head-tools, .channel-icons { display: flex; align-items: center; }
 .head-tools, .channel-icons { gap: 10px; }
 .head-nav { gap: clamp(18px, 2.2vw, 34px); }
-.head-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 4px; font-size: 18px; font-weight: 750; white-space: nowrap; }
-.head-nav a:hover { color: #e1e9c6; }
-.is-sticky .head-nav a:hover { color: #5c6f40; }
+.head-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 4px; border-radius: 999px; font-size: 18px; font-weight: 750; white-space: nowrap; }
 .small-glass, .nav-trigger, .close-dialog, .film-toggle, .help-trigger { display: inline-grid; place-items: center; border: 0; padding: 0; }
 .small-glass, .nav-trigger, .film-toggle, .help-trigger { border-radius: 50%; }
 .small-glass, .nav-trigger { width: var(--header-icon-size); height: var(--header-icon-size); color: var(--ink); background: linear-gradient(150deg,#f9fbf2eb,#e4e8dbbf); box-shadow: inset 0 0 0 1px #fffc; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-.head-tools .ico { width: 26px; height: 26px; }
+.head-tools .ico { width: 21px; height: 21px; }
 .nav-trigger { display: none; flex: none; }
 
 .glass {
@@ -135,7 +133,6 @@ a { color: inherit; text-decoration: none; }
 .close-dialog:is(:active, :focus-visible) .ico { stroke-width: 3; }
 .menu-sheet nav { display: grid; margin-top: 16px; }
 .menu-sheet nav a { border-top: 1px solid var(--line); padding-block: 12px; font-weight: 650; }
-.menu-sheet nav a:hover { color: #596f36; }
 .quick-help { position: fixed; z-index: 6; bottom: max(24px, env(safe-area-inset-bottom)); right: max(25px, env(safe-area-inset-right)); display: grid; }
 .help-trigger { width: 60px; height: 60px; color: #fff; background: linear-gradient(145deg,#63744ff2,#37462de8); box-shadow: 0 5px 16px #17201440,inset 0 1px 0 #ffffff4d; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .help-trigger .ico { width: 26px; height: 26px; }
@@ -150,6 +147,19 @@ a { color: inherit; text-decoration: none; }
 .drawer-icons .small-glass { width: min(46px, 13dvh); height: min(46px, 13dvh); pointer-events: auto; }
 .drawer-icons .ico { width: 22px; height: 22px; }
 
+@media (hover: hover) {
+  :where(.head-tools .small-glass, .nav-trigger, .head-nav a, .menu-sheet nav a):hover {
+    background: #b8c7a5;
+    color: var(--ink);
+    text-shadow: none;
+    box-shadow: none;
+  }
+}
+:where(.head-nav a, .menu-sheet nav a):is(:active, .is-pressed) {
+  background: var(--accent-deep);
+  color: white;
+  text-shadow: none;
+}
 :is(.small-glass, .nav-trigger, .close-dialog, .film-toggle, .help-trigger) {
   -webkit-tap-highlight-color: transparent;
 }
@@ -162,7 +172,7 @@ a { color: inherit; text-decoration: none; }
   background: #cdd9bb;
   box-shadow: none;
 }
-:is(.small-glass, .nav-trigger, .film-toggle, .help-trigger):is(:active, :focus-visible) {
+:is(.small-glass, .nav-trigger, .film-toggle, .help-trigger):is(:active, .is-pressed, :focus-visible) {
   color: var(--icon-pressed-ink, white);
   background: var(--icon-pressed-bg, var(--accent-deep));
   border-color: transparent;
@@ -170,7 +180,8 @@ a { color: inherit; text-decoration: none; }
   outline: none;
 }
 @media (forced-colors: active) {
-  :is(.small-glass, .nav-trigger, .film-toggle, .help-trigger):is(:active, :focus-visible, [aria-expanded="true"]) {
+  :is(.small-glass, .nav-trigger, .film-toggle, .help-trigger):is(:active, .is-pressed, :focus-visible, [aria-expanded="true"]),
+  :where(.head-nav a, .menu-sheet nav a):is(:active, .is-pressed) {
     forced-color-adjust: none;
     color: HighlightText;
     background: Highlight;
@@ -191,14 +202,16 @@ a { color: inherit; text-decoration: none; }
   .hero-body .hero-lead { max-width: 76%; margin: 2rem 0 2.8rem; font-size: 1.55rem; }
 }
 @media (max-width: 770px), (max-width: 1000px) and (max-height: 500px) and (pointer: coarse) {
-  :root { --logo-size: clamp(96px, 27vw, 112px); --header-space: calc(var(--logo-size) + 12px); --header-icon-size: 44px; }
+  :root { --logo-size: clamp(96px, 27vw, 112px); --header-space: calc(var(--logo-size) + 12px); --header-icon-size: 35px; }
   .nav-line { display: none; }
   .first-line { border-bottom: 1px solid #6a736b30; }
   .first-line .head-row { justify-content: space-between; height: calc(var(--header-space) - 1px); gap: 8px; }
   .site-logo { position: static; }
   .head-tools, .channel-icons { gap: 6px; }
-  .head-tools .ico { width: 24px; height: 24px; }
-  .nav-trigger { display: inline-grid; }
+  .head-tools .ico { width: 18px; height: 18px; }
+  .nav-trigger { position: relative; display: inline-grid; }
+  .nav-trigger .ico { width: 21px; height: 21px; }
+  .nav-trigger::after { content: ""; position: absolute; inset-inline-start: 0; inset-block-end: 0; width: 44px; height: 44px; }
 }
 @media (max-width: 1000px) and (max-height: 500px) and (pointer: coarse) {
   :root { --logo-size: clamp(56px, 16vh, 76px); }
@@ -213,18 +226,15 @@ a { color: inherit; text-decoration: none; }
   .help-trigger { width: 56px; height: 56px; }
   .playback { bottom: 23px; }
 }
-@media (max-width: 399px) {
-  .head-tools, .channel-icons { gap: 4px; }
-}
-@media (max-width: 389px) {
-  :root { --header-space: max(calc(var(--logo-size) + 12px), 104px); }
-  .channel-icons { display: grid; grid-template-columns: repeat(2, var(--header-icon-size)); }
-}
 @media (max-width: 370px) {
-  :root { --gutter: 16px; }
+  :root { --gutter: 16px; --header-icon-size: 32px; }
+  .head-tools, .channel-icons { gap: 4px; }
   .hero-body h1 { font-size: 1.8rem; }
 }
 @media (max-width: 319px) {
+  :root { --header-space: max(calc(var(--logo-size) + 12px), 80px); }
+  .head-tools { display: grid; justify-items: end; }
+  .head-tools .nav-trigger { grid-row: 1; }
   main :is(h1, h2, h3, h4) { hyphens: auto; overflow-wrap: anywhere; }
 }
 @media (max-width: 770px) and (max-height: 690px) {

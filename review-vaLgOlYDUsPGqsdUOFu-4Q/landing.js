@@ -6,6 +6,30 @@ syncHeader();
 window.addEventListener('scroll', syncHeader, { passive: true });
 window.addEventListener('pageshow', syncHeader);
 
+// Touch browsers can defer :active until the finger is lifted.
+let pressedControl = null;
+let pressedPointerId = null;
+function clearTouchPress() {
+  pressedControl?.classList.remove('is-pressed');
+  pressedControl = null;
+  pressedPointerId = null;
+}
+document.addEventListener('pointerdown', event => {
+  if (event.pointerType === 'mouse' || !event.isPrimary || event.button !== 0) return;
+  clearTouchPress();
+  pressedControl = event.target.closest('.head-tools .small-glass, .nav-trigger, .head-nav a, .menu-sheet nav a');
+  if (pressedControl) {
+    pressedPointerId = event.pointerId;
+    pressedControl.classList.add('is-pressed');
+  }
+});
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+  document.addEventListener(type, event => {
+    if (event.pointerId === pressedPointerId) clearTouchPress();
+  });
+}
+window.addEventListener('blur', clearTouchPress);
+
 function focusSectionHeading() {
   const section = document.getElementById(location.hash.slice(1));
   if (!section?.matches('main > section')) return;
