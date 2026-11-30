@@ -76,6 +76,7 @@ a { color: inherit; text-decoration: none; }
 .head-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .first-line .head-row { position: relative; justify-content: flex-end; height: 80px; }
 .nav-line .head-row { height: 60px; padding-inline-start: calc(var(--logo-size) + 28px); }
+.home-page .nav-line .head-row { padding-inline-start: 0; }
 .site-logo { position: absolute; z-index: 1; inset-inline-start: 0; top: 6px; display: block; flex: none; }
 .site-logo img { display: block; width: var(--logo-size); height: auto; }
 .head-nav, .head-tools, .channel-icons { display: flex; align-items: center; }
@@ -155,10 +156,18 @@ a { color: inherit; text-decoration: none; }
   padding: calc(var(--header-space) + clamp(28px, 5vh, 60px)) 0 90px;
   background: var(--cover-top-lighting), var(--cover-lighting), #d7d3c1 url('assets/khaki-carbon.webp') center / cover;
 }
-.hero-body :is(h1,p) { margin: 0; }
-.hero-body h1 { max-width: 65%; font-size: 3.2rem; font-weight: 720; line-height: 1.5; letter-spacing: .025em; }
-.hero-body .hero-lead { max-width: 50%; margin: 3rem 0 4rem; font-size: 1.8rem; font-weight: 530; letter-spacing: .025em; line-height: 1.8; }
-.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 48px; }
+.hero-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(180px, 23vw, 320px);
+  grid-template-areas: "title logo" "lead logo" "actions logo";
+  align-items: start;
+  column-gap: clamp(24px, 4vw, 56px);
+}
+.hero-body h1 { grid-area: title; margin: 0; font-size: 3.2rem; font-weight: 720; line-height: 1.5; letter-spacing: .025em; }
+.hero-logo { grid-area: logo; display: block; border-radius: 18px; }
+.hero-logo img { display: block; width: 100%; height: auto; }
+.hero-body .hero-lead { grid-area: lead; max-width: 39rem; margin: 3rem 0 4rem; font-size: 1.8rem; font-weight: 530; letter-spacing: .025em; line-height: 1.8; }
+.hero-actions { grid-area: actions; display: flex; align-items: center; flex-wrap: wrap; gap: 14px 48px; }
 .hero-actions .glass { min-width: 271px; min-height: 54px; padding: 12px 32px; font-size: 18px; }
 .hero-actions .ico { width: 21px; height: 21px; }
 
@@ -238,18 +247,18 @@ a { color: inherit; text-decoration: none; }
   .nav-line .head-row { height: 56px; }
   .head-nav { gap: clamp(8px, 1.2vw, 16px); }
   .head-nav a { font-size: clamp(15px, 1.4vw, 17px); }
-  .hero-body h1 { max-width: 86%; }
-  .hero-body .hero-lead { max-width: 65%; }
 }
 @media (min-width: 771px) and (max-width: 1024px) {
-  .hero-body h1 { max-width: 100%; font-size: clamp(38px, 4.5vw, 46px); }
-  .hero-body .hero-lead { max-width: 76%; margin: 2rem 0 2.8rem; font-size: 1.55rem; }
+  .hero-body h1 { font-size: clamp(38px, 4.5vw, 46px); }
+  .hero-body .hero-lead { margin: 2rem 0 2.8rem; font-size: 1.55rem; }
 }
 @media (max-width: 770px), (max-width: 1000px) and (max-height: 500px) and (pointer: coarse) {
   :root { --logo-size: clamp(96px, 27vw, 112px); --header-space: calc(var(--logo-size) + 12px); --header-icon-size: 35px; }
+  :root.home-page { --header-space: calc(var(--header-icon-size) + 24px); }
   .nav-line { display: none; }
   .first-line { border-bottom: 1px solid #6a736b30; }
   .first-line .head-row { justify-content: space-between; height: calc(var(--header-space) - 1px); gap: 8px; }
+  .home-page .first-line .head-row { justify-content: flex-end; }
   .site-logo { position: relative; inset: auto; }
   .head-tools, .channel-icons { gap: 6px; }
   .head-tools .ico { width: 18px; height: 18px; }
@@ -266,7 +275,13 @@ a { color: inherit; text-decoration: none; }
     --cover-lighting: linear-gradient(90deg, #f3f0e4cc, #f3f0e4c7);
     padding: calc(var(--header-space) + clamp(28px, 6vh, 54px)) 0 84px;
   }
-  .hero-body h1 { max-width: 100%; font-size: 2rem; line-height: 1.4; letter-spacing: .015em; }
+  .hero-body {
+    grid-template-columns: minmax(0, 1fr) clamp(76px, 22vw, 120px);
+    grid-template-areas: "title logo" "lead lead" "actions actions";
+    column-gap: clamp(12px, 4vw, 30px);
+  }
+  .hero-body h1 { font-size: 2rem; line-height: 1.4; letter-spacing: .015em; }
+  .hero-logo { align-self: center; }
   .hero-body .hero-lead { max-width: 100%; margin: 2rem 0 clamp(48px, 12.8vh, 112px); font-size: 1.2rem; letter-spacing: .015em; line-height: 1.8; }
   .hero-actions { display: grid; gap: 9px; grid-template-columns: 1fr; }
   .hero-actions .glass { min-height: 45px; min-width: 0; padding: 10px 14px; font-size: 16px; }
@@ -280,6 +295,7 @@ a { color: inherit; text-decoration: none; }
 }
 @media (max-width: 510px) {
   :root { --header-space: max(calc(var(--logo-size) + 12px), calc(2 * var(--header-icon-size) + 16px)); }
+  :root.home-page { --header-space: calc(2 * var(--header-icon-size) + 18px); }
   .head-tools { display: grid; grid-template-columns: repeat(4, var(--header-icon-size)); justify-items: end; }
   .head-tools .channel-icons { display: contents; }
   .head-tools .head-phone { grid-column: 1 / -1; padding-inline: 10px; font-size: 14px; }
