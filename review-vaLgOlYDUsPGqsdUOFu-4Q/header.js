@@ -11,7 +11,8 @@ document.addEventListener('pointerdown', event => {
   clearTouchPress();
   pressedControl = event.target.closest(
     '.small-glass, .nav-trigger, .head-nav a, .menu-sheet nav a, .help-trigger, ' +
-    '.feedback-form button:enabled, .guide-footend a, .gm-conditions-note li, .gm-payments-family > li'
+    '.feedback-form button:enabled, .guide-footend a, .gm-conditions-note li, ' +
+    '.gm-payments-family > li, .gm-warning .gm-tag'
   );
   if (pressedControl) {
     pressedPointerId = event.pointerId;

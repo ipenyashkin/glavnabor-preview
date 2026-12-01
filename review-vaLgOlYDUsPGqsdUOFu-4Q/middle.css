@@ -206,12 +206,15 @@
   border-radius: 999px;
   font-size: 13px;
   font-weight: 750;
+}
+.gm-conditions-note li, .gm-warning .gm-tag {
   transition: background-color .16s ease, color .16s ease;
 }
 @media (hover: hover) {
-  .gm-conditions-note li:hover { background-color: #b8c7a5; color: var(--gm-ink); }
+  .gm-conditions-note li:hover, .gm-warning .gm-tag:hover { background-color: #b8c7a5; color: var(--gm-ink); }
 }
-.gm-conditions-note li:is(:active, .is-pressed) { background-color: #d3ddc2; color: var(--gm-ink); }
+.gm-conditions-note li:is(:active, .is-pressed),
+.gm-warning .gm-tag:is(:active, .is-pressed) { background-color: #d3ddc2; color: var(--gm-ink); }
 
 .gm-payments-group { margin-block-start: clamp(28px, 4vw, 46px); }
 .gm-section .gm-payments-group > h3 {
