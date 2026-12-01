@@ -47,12 +47,6 @@ a { color: inherit; text-decoration: none; }
 }
 [hidden] { display: none !important; }
 .frame { width: min(1240px, calc(100% - 2 * var(--gutter))); margin-inline: auto; }
-.home-page main:has(> section:not(.cover):target, > section:not(.cover) :target) {
-  padding-block-start: var(--header-space);
-}
-.home-page main:has(> section:not(.cover):target, > section:not(.cover) :target) > section:not(:target, :has(:target)) {
-  display: none;
-}
 :is(.gm-section, .guide-section):is(:target, :has(:target)) {
   padding-top: 0;
   min-height: calc(100dvh - var(--header-space));
