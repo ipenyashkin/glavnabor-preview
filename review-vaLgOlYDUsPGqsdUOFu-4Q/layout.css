@@ -156,7 +156,7 @@ a { color: inherit; text-decoration: none; }
   min-height: 100vh;
   min-height: 100svh;
   padding: calc(var(--header-space) + clamp(28px, 5vh, 60px)) 0 90px;
-  background: var(--cover-top-lighting), var(--cover-lighting), #d7d3c1 url('assets/hiking-gear-dusk.png') center / cover;
+  background: var(--cover-top-lighting), var(--cover-lighting), #d7d3c1 url('assets/ZZZ.jpg') center / cover;
 }
 .hero-body {
   display: grid;
