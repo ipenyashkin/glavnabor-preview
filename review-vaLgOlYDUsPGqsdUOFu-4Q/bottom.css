@@ -173,7 +173,22 @@
 .feedback-status:not(:empty) { margin-top: 12px; }
 .guide-foot { background: var(--ink, #272d24); }
 .guide-footend { padding: 22px 0; color: #d6dacd; font-size: 12px; text-align: center; }
-.guide-footend .guide-foot-credit { display: block; width: fit-content; margin: 12px auto 0; }
+.guide-footend .guide-foot-credit {
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  width: fit-content;
+  margin: 12px auto 0;
+  font: inherit;
+}
+.guide-foot-mark {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  background-color: currentColor;
+  -webkit-mask: url("assets/penyashkin-studio-mark.webp") center / contain no-repeat;
+  mask: url("assets/penyashkin-studio-mark.webp") center / contain no-repeat;
+}
 @media (max-width: 1024px) {
   .guide-docgrid, .guide-subhead, .guide-after, .guide-plan { grid-template-columns: 1fr; }
   .guide-docpair { grid-template-columns: 1fr 1fr; }
