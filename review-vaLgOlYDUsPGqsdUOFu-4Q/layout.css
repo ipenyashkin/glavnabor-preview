@@ -180,6 +180,7 @@ a { color: inherit; text-decoration: none; }
   --logo-mask: url('assets/glavnabor-logo-128.webp');
   position: absolute;
   inset: 0;
+  overflow: clip;
   pointer-events: none;
   -webkit-mask: var(--logo-mask) center / contain no-repeat;
   mask: var(--logo-mask) center / contain no-repeat;
