@@ -98,7 +98,7 @@ menu.addEventListener('cancel', event => {
 menu.querySelector('[data-dismiss]').addEventListener('click', () => closeMenu());
 menu.querySelector('nav').addEventListener('click', event => {
   const link = event.target.closest('a[href]');
-  if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   closeMenu(link.href);
 });
