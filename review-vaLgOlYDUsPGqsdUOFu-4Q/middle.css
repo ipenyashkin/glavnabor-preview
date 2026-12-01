@@ -248,6 +248,9 @@
 @media (max-width: 540px) {
   .gm-info-list > div, .gm-section .gm-payments-cards { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 350px) {
+  #conditions-title { font-size: clamp(29px, 9vw, 32px); }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .gm-payments-family > li { transition: transform .22s ease; }
