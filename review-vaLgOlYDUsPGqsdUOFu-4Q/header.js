@@ -1,3 +1,11 @@
+// A nested 404 uses the site root as its base. Keep its skip link on the current URL.
+const errorSkip = document.querySelector('.error-page .skip');
+if (errorSkip) {
+  const target = new URL(location.href);
+  target.hash = 'error-main';
+  errorSkip.href = target.href;
+}
+
 // Touch browsers can defer :active until the finger is lifted.
 let pressedControl = null;
 let pressedPointerId = null;
