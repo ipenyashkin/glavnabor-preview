@@ -12,10 +12,11 @@
   color: var(--gm-ink);
   background: var(--surface, #fbfbf6);
 }
-#principles:target { min-height: 0; }
 #principles { padding-block-end: clamp(24px, 2.5vw, 36px); }
-#support { border-block-start: 1px solid var(--gm-line); }
-#principles + #support:not(:target) { padding-block-start: clamp(24px, 2.5vw, 36px); }
+#principles + #support:not(:target, :has(:target)) {
+  padding-block-start: clamp(24px, 2.5vw, 36px);
+  border-block-start: 1px solid var(--gm-line);
+}
 .gm-section *, .gm-section *::before, .gm-section *::after { box-sizing: border-box; }
 .gm-gray { background: var(--paper, #f1f1e9); }
 .gm-bound { max-width: 1240px; margin-inline: auto; }
