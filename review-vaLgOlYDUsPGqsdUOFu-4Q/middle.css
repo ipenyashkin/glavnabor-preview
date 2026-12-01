@@ -234,9 +234,9 @@
   border-radius: 18px;
   background: var(--surface);
 }
-.gm-payments-cards strong { display: block; font-size: 17px; line-height: 1.25; }
+.gm-payments-cards > li > :is(span, strong) { display: block; font-size: 17px; line-height: 1.25; }
 .gm-payments-cards p { margin-top: 6px; color: var(--gm-muted); font-size: 15px; }
-.gm-payments-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-block-start: 16px; }
+.gm-payments-cards p strong { font-weight: 750; }
 @media (max-width: 1024px) {
   .gm-payments-cards:not(.gm-payments-family) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
