@@ -185,7 +185,8 @@
 .gm-info-list dt { color: var(--gm-muted); font-weight: 750; }
 .gm-info-list strong { font-weight: 800; }
 .gm-conditions-note, .gm-warning { background: var(--accent-deep); color: var(--surface); }
-.gm-conditions-note h3, .gm-warning h2 {
+.gm-warning { margin-block-start: clamp(24px, 3vw, 42px); }
+.gm-conditions-note h3, .gm-warning h3 {
   font-size: clamp(28px, 3.2vw, 43px);
   line-height: 1.1;
   letter-spacing: -.025em;
