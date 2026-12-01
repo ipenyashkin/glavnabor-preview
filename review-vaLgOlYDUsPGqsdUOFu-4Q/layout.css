@@ -147,8 +147,6 @@ a { color: inherit; text-decoration: none; }
 .glass-light { --glass-text: #273020; --glass-edge: #ffffffe6; --glass-bg: linear-gradient(154deg, #fffff8e8, #dce3d1cb); --glass-hover: #f8fbee; }
 
 .cover {
-  --cover-lighting: linear-gradient(90deg, #f3f0e4d1, #f3f0e4cc 77%, #f3f0e41f);
-  --cover-top-lighting: linear-gradient(180deg, #f3f0e4cc var(--header-space), #f3f0e400 calc(var(--header-space) + 120px));
   display: grid;
   align-items: start;
   position: relative;
@@ -156,7 +154,7 @@ a { color: inherit; text-decoration: none; }
   min-height: 100vh;
   min-height: 100svh;
   padding: calc(var(--header-space) + clamp(28px, 5vh, 60px)) 0 90px;
-  background: var(--cover-top-lighting), var(--cover-lighting), #d7d3c1 url('assets/ZZZ.jpg') center / cover;
+  background: #edebde;
 }
 .hero-body {
   display: grid;
@@ -351,8 +349,6 @@ a { color: inherit; text-decoration: none; }
 }
 @media (max-width: 770px) {
   .cover {
-    --cover-top-lighting: none;
-    --cover-lighting: linear-gradient(90deg, #f3f0e4cc, #f3f0e4c7);
     padding: calc(var(--header-space) + clamp(28px, 6vh, 54px)) 0 84px;
   }
   .hero-body h1 { font-size: 2rem; line-height: 1.4; letter-spacing: .015em; }
