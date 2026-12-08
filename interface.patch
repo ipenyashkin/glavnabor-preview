@@ -1,0 +1,67 @@
+--- a/index.html
++++ b/index.html
+@@ -11,9 +11,9 @@
+   <link rel="icon" href="review-vaLgOlYDUsPGqsdUOFu-4Q/assets/favicon.png?v=star1" sizes="64x64" type="image/png">
+-  <link rel="icon" href="favicon.ico?v=e5cdfc9bf5" sizes="16x16 24x24 32x32 48x48 64x64" type="image/x-icon">
++  <link rel="icon" href="favicon.ico?v=75147b20ef" sizes="16x16 24x24 32x32 48x48 64x64" type="image/x-icon">
+   <link rel="apple-touch-icon" sizes="180x180" href="review-vaLgOlYDUsPGqsdUOFu-4Q/assets/apple-touch-icon.png">
+   <link rel="preload" href="review-vaLgOlYDUsPGqsdUOFu-4Q/assets/fonts/Manrope-cyrillic-latin.woff2" as="font" type="font/woff2" crossorigin>
+-  <link rel="stylesheet" href="review-vaLgOlYDUsPGqsdUOFu-4Q/layout.css?v=999ce7b479">
++  <link rel="stylesheet" href="review-vaLgOlYDUsPGqsdUOFu-4Q/layout.css?v=94ef487eee">
+   <link rel="stylesheet" href="review-vaLgOlYDUsPGqsdUOFu-4Q/middle.css?v=b07fee03f1">
+   <link rel="stylesheet" href="review-vaLgOlYDUsPGqsdUOFu-4Q/bottom.css?v=ca6ad29b2c">
+-  <script defer src="review-vaLgOlYDUsPGqsdUOFu-4Q/header.js?v=42588b7c09"></script>
++  <script defer src="review-vaLgOlYDUsPGqsdUOFu-4Q/header.js?v=4277843efc"></script>
+   <script defer src="review-vaLgOlYDUsPGqsdUOFu-4Q/landing.js?v=3f21dd7c89"></script>
+--- a/404.html
++++ b/404.html
+@@ -9,6 +9,6 @@
+   <title>404 — Страница не найдена | ГлавНабор</title>
+-  <link rel="icon" href="favicon.ico?v=e5cdfc9bf5" sizes="any">
++  <link rel="icon" href="favicon.ico?v=75147b20ef" sizes="any">
+   <link rel="icon" href="review-vaLgOlYDUsPGqsdUOFu-4Q/assets/favicon.png" sizes="64x64" type="image/png">
+-  <link rel="stylesheet" href="review-vaLgOlYDUsPGqsdUOFu-4Q/layout.css?v=999ce7b479">
+-  <script defer src="review-vaLgOlYDUsPGqsdUOFu-4Q/header.js?v=42588b7c09"></script>
++  <link rel="stylesheet" href="review-vaLgOlYDUsPGqsdUOFu-4Q/layout.css?v=94ef487eee">
++  <script defer src="review-vaLgOlYDUsPGqsdUOFu-4Q/header.js?v=4277843efc"></script>
+   <style>
+--- a/review-vaLgOlYDUsPGqsdUOFu-4Q/layout.css
++++ b/review-vaLgOlYDUsPGqsdUOFu-4Q/layout.css
+@@ -188,3 +188,3 @@
+ .logo-shine {
+-  --logo-mask: url('assets/glavnabor-logo-128.webp');
++  --logo-mask: url('assets/glavnabor-logo-mask-128.webp');
+   position: absolute;
+@@ -196,10 +196,3 @@
+ }
+-.hero-logo .logo-shine { --logo-mask: url('assets/glavnabor-logo-512.webp'); }
+-/* Reuse the visible logo when its resolution matches the mask. */
+-@media (min-resolution: 1.5dppx) and (height > 500px) {
+-  .site-logo .logo-shine { --logo-mask: url('assets/glavnabor-logo-mask-128.webp'); }
+-}
+-@media (min-width: 1220px), (min-resolution: 1.5dppx) {
+-  .hero-logo .logo-shine { --logo-mask: url('assets/glavnabor-logo-mask-512.webp'); }
+-}
++.hero-logo .logo-shine { --logo-mask: url('assets/glavnabor-logo-mask-512.webp'); }
+ .logo-shine::after {
+@@ -407,2 +400,3 @@
+ @media (scripting: none) {
++  .home-page .site-head { background-color: var(--surface); }
+   .nav-trigger, .quick-help { display: none; }
+--- a/review-vaLgOlYDUsPGqsdUOFu-4Q/header.js
++++ b/review-vaLgOlYDUsPGqsdUOFu-4Q/header.js
+@@ -46,2 +46,14 @@
+ window.addEventListener('hashchange', focusSectionHeading);
++
++// Following the current fragment again scrolls but does not fire hashchange.
++document.querySelector('.head-nav')?.addEventListener('click', event => {
++  if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
++  const link = event.target.closest('a[href]');
++  if (!location.hash || link?.href !== location.href) return;
++  const section = document.getElementById(location.hash.slice(1));
++  if (!section) return;
++  event.preventDefault();
++  section.scrollIntoView({ block: 'start' });
++  focusSectionHeading();
++});
+ 
