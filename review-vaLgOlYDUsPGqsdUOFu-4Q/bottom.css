@@ -78,7 +78,7 @@
 .contact-card, .feedback-form { padding: clamp(24px, 3vw, 50px); }
 .contact-card { display: grid; gap: 18px; }
 .contact-registry { border-top: 1px solid var(--guide-line); padding-top: 18px; }
-.contact-registry h4 { font-size: 19px; line-height: 1.3; letter-spacing: normal; }
+.contact-registry h4 { line-height: 1.3; letter-spacing: normal; }
 .contact-registry dl { display: grid; gap: 6px; margin: 12px 0 0; }
 .contact-registry dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
 .contact-registry dt { color: var(--guide-muted); }
@@ -109,7 +109,7 @@
   min-width: 0; border: 0;
 }
 .feedback-form:focus { outline: none; }
-.contact-card h3, .feedback-form h3 { font-size: clamp(30px, 3.2vw, 46px); }
+.contact-card h3, .contact-registry h4, .feedback-form h3 { font-size: clamp(30px, 3.2vw, 46px); }
 .feedback-form label { display: block; margin-bottom: 8px; font-weight: 750; }
 .feedback-form input {
   display: block; width: 100%; padding: 12px 14px;
