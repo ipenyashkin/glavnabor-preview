@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f1f1e9">
+  <title>Тестовые контакты | ГлавНабор</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="review-vaLgOlYDUsPGqsdUOFu-4Q/layout.css?v=8f17d1e979">
+  <style>
+    body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: var(--paper); }
+    main { flex: 1; display: grid; align-content: center; padding: 32px var(--gutter); }
+    .demo-card {
+      width: min(100%, 37rem); margin-inline: auto; padding: clamp(24px, 5vw, 48px);
+      border: 1px solid var(--line); border-radius: 22px; background: var(--surface);
+    }
+    .demo-card h1 { margin: 0; font-size: clamp(1.75rem, 5vw, 2.75rem); line-height: 1.15; }
+    .demo-card p { margin: 12px 0 0; color: var(--muted); }
+    .demo-card .demo-value { color: var(--accent); font-weight: 750; font-size: 1.25rem; overflow-wrap: anywhere; }
+    .demo-card nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .demo-card a {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px;
+      border: 1px solid var(--line); border-radius: 100px; font-weight: 650;
+    }
+    .demo-card a:hover, .demo-card a:active { background: var(--paper); }
+    .demo-contact, .demo-contact:target ~ .demo-index { display: none; }
+    .demo-contact:target { display: block; }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="phone" class="demo-card demo-contact" tabindex="-1" aria-labelledby="phone-title">
+      <h1 id="phone-title">Тестовый телефон</h1>
+      <p class="demo-value">+7 (000) 000-00-00</p>
+      <p>Демонстрационный номер для проверки приложения звонков.</p>
+      <nav aria-label="Действия с тестовым номером">
+        <a href="tel:+70000000000">Открыть номер в телефоне</a>
+        <a href="#channels">Все тестовые контакты</a><a href="./">На главную</a>
+      </nav>
+    </section>
+    <section id="email" class="demo-card demo-contact" tabindex="-1" aria-labelledby="email-title">
+      <h1 id="email-title">Тестовая почта</h1>
+      <p class="demo-value">demo@example.invalid</p>
+      <p>Кнопка откроет черновик с тестовым адресом получателя.</p>
+      <nav aria-label="Действия с тестовой почтой">
+        <a href="mailto:demo@example.invalid">Открыть черновик письма</a>
+        <a href="#channels">Все тестовые контакты</a><a href="./">На главную</a>
+      </nav>
+    </section>
+    <section id="telegram" class="demo-card demo-contact" tabindex="-1" aria-labelledby="telegram-title">
+      <h1 id="telegram-title">Тестовый профиль Telegram</h1>
+      <p class="demo-value">@glavnabor_demo</p>
+      <p>Демонстрационная карточка профиля. Сообщения не отправляются.</p>
+      <nav aria-label="Навигация"><a href="#channels">Все тестовые контакты</a><a href="./">На главную</a></nav>
+    </section>
+    <section id="max" class="demo-card demo-contact" tabindex="-1" aria-labelledby="max-title">
+      <h1 id="max-title">Тестовый профиль MAX</h1>
+      <p class="demo-value">@glavnabor_demo</p>
+      <p>Демонстрационная карточка профиля. Сообщения не отправляются.</p>
+      <nav aria-label="Навигация"><a href="#channels">Все тестовые контакты</a><a href="./">На главную</a></nav>
+    </section>
+    <section id="channels" class="demo-card demo-index" tabindex="-1" aria-labelledby="channels-title">
+      <h1 id="channels-title">Тестовые контакты</h1>
+      <nav aria-label="Выбрать тестовый контакт">
+        <a href="#phone">Телефон</a><a href="#email">Почта</a><a href="#telegram">Telegram</a><a href="#max">MAX</a>
+      </nav>
+    </section>
+  </main>
+  <footer class="guide-foot">
+    <div class="guide-footend">
+      <div>Условия работы</div>
+      <div>Все права защищены</div>
+      <div>Политика обработки персональных данных</div>
+      <a href="./" aria-label="© ГлавНабор 2026, на главную">© ГлавНабор 2026</a>
+      <a class="guide-foot-credit" href="https://penyashkin.ru/"><span class="guide-foot-mark" aria-hidden="true"></span>PENYASHKIN STUDIO</a>
+    </div>
+  </footer>
+</body>
+</html>

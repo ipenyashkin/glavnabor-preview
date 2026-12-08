@@ -34,26 +34,6 @@ for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
 }
 window.addEventListener('blur', clearTouchPress);
 
-async function copyPhoneNumber(event) {
-  const phoneButton = event.currentTarget;
-  if (navigator.clipboard) {
-    try {
-      await navigator.clipboard.writeText(phoneButton.textContent.trim());
-      return;
-    } catch {
-      // Leave the number selected for manual copying if clipboard access is blocked.
-    }
-  }
-  const range = document.createRange();
-  range.selectNodeContents(phoneButton);
-  const selection = window.getSelection();
-  selection.removeAllRanges();
-  selection.addRange(range);
-}
-document.querySelectorAll('.head-phone, .contact-phone').forEach(button => {
-  button.addEventListener('click', copyPhoneNumber);
-});
-
 function focusSectionHeading() {
   const section = document.getElementById(location.hash.slice(1));
   if (!section?.matches('main > section')) return;

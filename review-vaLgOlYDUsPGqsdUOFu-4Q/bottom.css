@@ -77,6 +77,12 @@
 }
 .contact-card, .feedback-form { padding: clamp(24px, 3vw, 50px); }
 .contact-card { display: grid; gap: 18px; }
+.contact-registry { border-top: 1px solid var(--guide-line); padding-top: 18px; }
+.contact-registry h4 { font-size: 19px; line-height: 1.3; letter-spacing: normal; }
+.contact-registry dl { display: grid; gap: 6px; margin: 12px 0 0; }
+.contact-registry dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+.contact-registry dt { color: var(--guide-muted); }
+.contact-registry dd { margin: 0; font-variant-numeric: tabular-nums; }
 .contact-card .channel-icons { flex-direction: column; align-items: flex-start; gap: 12px; }
 .contact-apps { display: flex; flex-wrap: wrap; gap: 10px; }
 .contact-card .small-glass { width: 44px; height: 44px; }

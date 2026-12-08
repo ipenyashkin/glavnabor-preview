@@ -18,7 +18,7 @@ function setHelp(open) {
 }
 helpButton.addEventListener('click', () => setHelp(contactDrawer.inert));
 document.addEventListener('click', event => {
-  if (!contactDrawer.inert && (!help.contains(event.target) || event.target.closest('a[href="#feedback"]'))) setHelp(false);
+  if (!contactDrawer.inert && (!help.contains(event.target) || event.target.closest('a[href]'))) setHelp(false);
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !contactDrawer.inert) {
