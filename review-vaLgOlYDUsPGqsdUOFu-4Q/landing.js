@@ -36,9 +36,11 @@ const feedbackStatus = feedback.querySelector('[role="status"]');
 const phoneField = feedback.elements.phone;
 const nameField = feedback.elements.full_name;
 const messengerField = feedback.elements.messenger;
+const questionField = feedback.elements.payment_question;
 
 function validateFeedback() {
   nameField.setCustomValidity(nameField.value.trim() ? '' : 'Введите ФИО.');
+  questionField?.setCustomValidity(questionField.value.trim() ? '' : 'Введите вопрос о начисленной выплате.');
   const phone = phoneField.value.trim();
   const digits = phone.replace(/\D/g, '');
   if (!phone && !messengerField.value.trim()) {
